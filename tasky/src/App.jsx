@@ -6,6 +6,7 @@ import StartPage from "./pages/startPage";
 import ProfilePage from "./pages/profilePage";
 import AuthContextProvider from "./contexts/authContext";
 import ProtectedRoutes from "./protectedRoutes";
+import Header from "./components/SiteHeader";
 import { Container, Typography } from "@mui/material";
 import './App.css';
 
@@ -13,7 +14,7 @@ const App = () => {
   return (
     <BrowserRouter>
       <AuthContextProvider>
-        {/* App Header */}
+        <Header>
           <Container component="main">
             <Typography
               component="h1"
@@ -32,7 +33,7 @@ const App = () => {
               Tasky
             </Typography>
           </Container>
-        {/* End App Header */}
+        </Header>
         <Routes>
           <Route path="/" element={< StartPage />} />
           <Route path="/login" element={< LoginPage />} />
